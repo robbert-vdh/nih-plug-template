@@ -1,0 +1,21 @@
+name: Build VST3 Windows
+
+on:
+  push:
+    branches:
+      - master
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - run: cargo xtask bundle slicer --release
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sliceR-Windows-VST3
+          path: target/bundled/*.vst3
+
+          

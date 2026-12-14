@@ -1,0 +1,22 @@
+name: Compilar VST3 Windows
+
+on:
+  push:
+    branches: [ master ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Descargar codigo
+        uses: actions/checkout@¾4
+      - name: Instalar Rust
+        uses: dtolnay/rust-toolchain@stable
+      - name: Compilar plugin VST3
+        run: cargo xtask bundle slicer --release
+      - name: Subir archivo VST3
+        uses: actions/upload-artifact@v4
+        with:
+          name: sliceR-Windows-VST3
+          path: target/bundled/*.vst3
