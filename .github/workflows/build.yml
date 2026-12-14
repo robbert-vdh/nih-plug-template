@@ -10,7 +10,7 @@ jobs:
     runs-on: windows-latest
     steps:
       - name: Descargar codigo
-        uses: actions/checkout@¾4
+        uses: actions/checkout@v4
       - name: Instalar Rust
         uses: dtolnay/rust-toolchain@stable
       - name: Compilar plugin VST3
